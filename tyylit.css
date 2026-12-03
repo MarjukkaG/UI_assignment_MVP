@@ -1,0 +1,198 @@
+ /* Mobile first */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0 auto;
+    font-family: Inter, serif, sans-serif;
+    background-color: #ffffff;
+}
+
+.container {
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 12px;
+    background-color: #ffffff;
+    overflow-x: hidden;
+}
+
+.content-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+}
+
+.iconbar {
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    margin-bottom: 12px;
+    background-color: #2196F3;
+    color: #FFFFFF;
+} 
+
+.icon {
+    color: #FFFFFF;
+}  
+
+.iconbar a {
+    color: #FFFFFF;
+    text-decoration: none;
+}
+.header {
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+    color: #2196F3; 
+    text-align: center;
+    text-decoration: none;
+}
+
+.header h1,
+.tasks h2 {
+    margin: 0;
+    font-size: clamp(2.1rem, 8vw, 2.8rem);
+    text-decoration: none;
+}
+
+.content-box {
+    display: flex;
+    min-width: 0;
+    flex-wrap: wrap;
+    align-items: center;    
+    gap: 15px;  
+    position: relative;        
+    cursor: pointer;
+    font-family: inherit;
+    font-size: clamp(1.6rem, 4vw, 1.8rem);
+    color: #333;
+    background-color: #f0f4f8; 
+    border-radius: 12px;        
+    padding: 20px;
+    margin: 15px 0;      
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+/* Piilota selaimen oletusvalintaruutu  */
+.content-box input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+/* Valitsematon ruutu on valkoinen */ 
+.checkmark {
+    position: relative;
+    display: block;  
+    flex-shrink: 0;         
+    height: 28px;
+    width: 28px;
+    background-color: #FFFFFF ;
+    border: 1px solid #333;
+    border-radius: 4px;
+}
+
+/* Valittu ruutu muuttuu siniseksi */
+.content-box input:checked ~ .checkmark {
+    background-color: #2196F3;
+}
+
+/* Valintamerkki näytetään vain, kun ruutu on valittu */
+.content-box .checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+}
+
+/* Näytetään valkoinen valintamerkki valitussa ruudussa */
+.content-box input:checked ~ .checkmark:after {
+    display: block;
+}
+
+/* Valintamerkin ulkoasu  */
+.content-box .checkmark:after {
+    left: 10px;
+    top: 4px;
+    width: 8px;
+    height: 16px;
+    border: solid white;
+    border-width: 0 4px 4px 0;
+    -webkit-transform: rotate(45deg);
+    -ms-transform: rotate(45deg);
+     transform: rotate(45deg);
+}
+
+/* "Lisää tehtävä" -painikkeen ulkoasu */
+.add-task {
+    display: block;
+    width: 100%;
+    margin-top: 50px;
+    padding: 18px;
+    font-size: clamp(1.8rem, 8vw, 2rem);
+    font-weight: bold ;
+    font-family: inherit;
+    color: #FFFFFF;
+    background-color: #2196F3;
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+}
+
+ul {
+    font-family: inherit;
+    font-size: clamp(1.5rem, 4vw, 1.8rem);
+    list-style-type: none;
+    padding-left: 40px;
+    background-color: #f0f4f8; 
+    border-radius: 10px;        
+    padding: 20px 20px 20px 20px; 
+    margin: 15px 0;           
+}
+
+ul li {
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.tasks {
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    color: #2196F3; 
+    text-align: center;
+    text-decoration: none;
+}
+/* Vähintään 400 px näytöillä lisätään sisennystä ja kasvatetaan sisältöosioiden välistä tilaa */
+@media (min-width: 400px) {
+    .container {
+        padding: 18px;
+    }
+
+     .content-layout {
+        gap: 20px;
+    }
+}
+
+/* Kalenterinäkymässä yli 600 px leveillä näytöillä Aikataulu-osio ja Tehtävät-osio ovat vierekkäin */
+@media (min-width: 600px) {
+    .content-layout {
+        grid-template-columns: 1.2fr 1fr;
+        gap: 24px;
+        align-items: start;
+    }
+}
+
+
+

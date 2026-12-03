@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalenterinäkymä</title>
+    <link rel="stylesheet" href="tyylit.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head> 
+<body>
+    <main class="container">
+
+        <!-- Navigointi -->
+            <nav class="iconbar">
+                <a href="etusivu.html"><i class="fa-solid fa-house-chimney fa-2x"></i></a> 
+                <a href="#"><i class="fa-solid fa-list-check fa-2x"></i></a> 
+                <a href="kalenteri.html"><i class="fa-solid fa-calendar-days fa-2x"></i></a> 
+                <a href="#"><i class="fa-solid fa-gear fa-2x"></i></a>
+            </nav>
+        
+        <div class="content-layout">
+
+            <!-- Aikataulu-osio -->
+            <section class="schedule">
+                <header class="header">
+                    <h1>Aikataulu</h1>
+                </header>
+
+                <ul>
+                    <li>09:00 Tiimipalaveri</li>
+                    <li>11:00 Raportointi</li>
+                    <li>12:00 Lounas</li>
+                    <li>14:00 Asiakastapaaminen</li>
+                </ul>
+            </section>
+
+            <!-- Tehtävä-osio -->
+            <section class="task-section">
+                <div class="tasks">
+                    <h2>Tehtävät</h2>
+                </div>
+                   
+                <label class="content-box">
+                    <input type="checkbox">
+                    <span class="checkmark"></span>
+                    Lähetä raportti
+                </label>
+        
+                <label class="content-box">
+                    <input type="checkbox">
+                    <span class="checkmark"></span>
+                    Soita asiakkaalle
+                </label>
+
+                <label class="content-box">
+                    <input type="checkbox">
+                    <span class="checkmark"></span>
+                    Varaa aika
+                </label>
+            </section>
+        </div>
+
+    </main>  
+</body>
+</html> 
